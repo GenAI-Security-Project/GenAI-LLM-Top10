@@ -185,7 +185,8 @@ def collect_files(deposit: dict, edition: str) -> list[Path]:
         kept.append(path)
     if not kept:
         sys.exit("error: bundle is empty, check `include`/`exclude` in the config")
-    return kept
+    # Includes can overlap. Keep each path once, in its original selection order.
+    return list(dict.fromkeys(kept))
 
 
 def write_bundle(files: list[Path], destination: Path) -> Path:
