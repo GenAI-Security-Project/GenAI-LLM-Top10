@@ -40,7 +40,8 @@ author list lives in one file.
 `2027/final/` and run the script with `--edition 2027`. The config needs no
 change.
 
-Update `CITATION.cff` with that edition's authors in the same release, and build
+Update `CITATION.cff` with that edition's version and authors in the same release,
+including `preferred-citation.version` if present, and build
 the bundle from a committed revision rather than a dirty working tree, so the
 deposit matches something anyone can check out. Earlier versions keep their own
 author lists, and the concept DOI shows the newest.
@@ -52,7 +53,11 @@ pip install pyyaml requests
 python .github/scripts/zenodo_release.py --check      # validate config and CITATION.cff
 python .github/scripts/zenodo_release.py --dry-run    # list what would be deposited
 python .github/scripts/test_zenodo_release.py         # deposit flow against a stubbed API
+python .github/scripts/test_zenodo_citation_edition.py # edition metadata regression tests
 ```
+
+`--check` compares the citation version with the newest edition by default. Pass
+`--edition` to check a specific edition from its matching source revision.
 
 The tests stub the Zenodo API, so they check the request sequence and payloads
 but not whether Zenodo accepts the metadata. A sandbox run is the only thing
