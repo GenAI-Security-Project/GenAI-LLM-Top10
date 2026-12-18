@@ -6,6 +6,10 @@
 
 The files in [`final/`](./final/) are the canonical Markdown source for the published 2026 release. Files under [`working/`](./working/) record the completed community process and retain the pre-renumbering drafts, candidate entries, polling tools, and contribution instructions used during the release cycle.
 
+## Scope: embodied AI and physical actuation
+
+When an LLM application can influence physical equipment (for example, through a robotics or industrial-control tool), assess the originating LLM failure under the applicable entry, such as [LLM01:2026 Prompt Injection](./final/LLM01_PromptInjection.md) or [LLM03:2026 Excessive Agency](./final/LLM03_ExcessiveAgency.md). Also consult the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/top-10-for-agentic-applications-2026/) where autonomous actions are involved. A physical consequence requires additional domain-specific hazard analysis, functional safety and operational technology security assessment. For operational technology security guidance, see [NIST SP 800-82 Rev. 3](https://doi.org/10.6028/NIST.SP.800-82r3).
+
 ## Final List
 
 | Entry | Source |
