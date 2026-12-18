@@ -207,7 +207,21 @@ def report_bundle(files: list[Path], stream=sys.stdout) -> None:
 # validation
 # --------------------------------------------------------------------------- #
 
-def check(config: dict, cff: dict) -> int:
+def citation_edition_problems(cff: dict, edition: str) -> list[str]:
+    """Require the citation metadata to describe the edition being bundled."""
+    problems = []
+    version = cff.get("version")
+    if str(version) != edition:
+        problems.append(f"CITATION.cff: `version` is {version!r}, expected {edition}")
+    preferred = (cff.get("preferred-citation") or {}).get("version")
+    if preferred is not None and str(preferred) != edition:
+        problems.append(
+            f"CITATION.cff: `preferred-citation.version` is {preferred!r}, expected {edition}"
+        )
+    return problems
+
+
+def check(config: dict, cff: dict, edition: str | None = None) -> int:
     problems = []
 
     for field in ("title", "authors", "license"):
@@ -227,6 +241,8 @@ def check(config: dict, cff: dict) -> int:
     editions = discover_editions()
     if not editions:
         problems.append("no NNNN/final/ directory found")
+    else:
+        problems.extend(citation_edition_problems(cff, edition or editions[-1]))
 
     for name, deposit in config["deposits"].items():
         if not deposit.get("concept_env"):
@@ -372,9 +388,13 @@ def main() -> None:
     cff = load_citation()
 
     if args.check:
-        sys.exit(check(config, cff))
+        edition = resolve_edition(args.edition) if args.edition else None
+        sys.exit(check(config, cff, edition))
 
     edition = resolve_edition(args.edition)
+    problems = citation_edition_problems(cff, edition)
+    if problems:
+        sys.exit("error: " + "\n".join(problems))
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
 
     for name, spec in select_deposits(config, args.deposit).items():
