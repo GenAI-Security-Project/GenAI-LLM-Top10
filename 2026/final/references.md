@@ -182,6 +182,7 @@ References for the OWASP Top 10 for LLM Applications (2026), grouped by risk ent
 - The MITRE Corporation. (2026). *CWE-116: Improper encoding or escaping of output* (Common Weakness Enumeration List Version 4.20). https://cwe.mitre.org/data/definitions/116.html
 - OWASP. (2026). *C7: Model behavior, output control and safety assurance* (AI Security Verification Standard Version 1.0). https://github.com/OWASP/AISVS/blob/main/1.0/en/0x10-C07-Model-Behavior.md
 - OWASP. (n.d.). *V5: Validation, sanitization and encoding* (Application Security Verification Standard 4.0). Retrieved July 11, 2026, from https://owasp-aasvs4.readthedocs.io/en/latest/V5.html#validation-sanitization-and-encoding
+- OWASP Cheat Sheet Series. (n.d.). *SQL injection prevention cheat sheet*. Retrieved December 17, 2026, from https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 - Porat, Y. (2025, December 25). *All I want for Christmas is your secrets: LangGrinch hits LangChain Core (CVE-2025-68664)*. Cyata. https://cyata.ai/blog/langgrinch-langchain-core-cve-2025-68664/
 - PortSwigger. (n.d.). *Lab: Exploiting insecure output handling in LLMs*. Web Security Academy. Retrieved July 11, 2026, from https://portswigger.net/web-security/llm-attacks/lab-exploiting-insecure-output-handling-in-llms
 - Rehberger, J. [wunderwuzzi]. (2024a, June 14). *GitHub Copilot Chat: From prompt injection to data exfiltration*. Embrace The Red. https://embracethered.com/blog/posts/2024/github-copilot-chat-prompt-injection-data-exfiltration/

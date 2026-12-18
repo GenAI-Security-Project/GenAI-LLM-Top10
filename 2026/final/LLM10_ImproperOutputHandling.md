@@ -10,7 +10,7 @@ The following conditions can increase the impact of this vulnerability:
 * Excessive application privileges granted to the LLM, enabling privilege escalation or remote code execution.
 * Susceptibility to indirect prompt injection that can grant an attacker privileged access to a target user's environment.
 * Unvalidated inputs from third-party tools.
-* Missing context-specific output encoding (for example, HTML, JavaScript, SQL).
+* Missing context-specific output encoding (for example, HTML, JavaScript) or unsafe construction of database queries.
 * Insufficient monitoring and logging of LLM outputs.
 * Missing rate limiting or anomaly detection for LLM usage.
 * Terminal, log, or IDE sinks that render model output without neutralizing control characters such as ANSI escape sequences.
@@ -32,7 +32,7 @@ The following conditions can increase the impact of this vulnerability:
 2. Follow the OWASP ASVS (Application Security Verification Standard) guidelines to ensure effective input validation and sanitization (OWASP, n.d.).
 3. Encode model output back to users to mitigate undesired code execution by JavaScript or Markdown. OWASP ASVS provides detailed guidance on output encoding.
 4. Implement context-aware output encoding based on where the LLM output will be used (for example, HTML encoding for web content, JavaScript encoding for browser script contexts).
-5. Use parameterized queries or prepared statements for all database operations involving LLM output.
+5. Use application-defined SQL statements with bound parameters for values supplied by the LLM. Where query structure must vary, map model output to a fixed allowlist of permitted operations and identifiers. Execute queries using database permissions limited to the task (OWASP Cheat Sheet Series, n.d.).
 6. Employ strict Content Security Policies (CSP) to mitigate the risk of XSS attacks from LLM-generated content.
 7. Implement logging and monitoring systems to detect unusual patterns in LLM outputs that might indicate exploitation attempts.
 8. Sanitize control characters (ANSI escape sequences, BEL, OSC, backspace, carriage return) and other non-printable bytes from model output before it is written to terminals, log files, or other interpreting sinks. Encode them visibly when they must be preserved.
