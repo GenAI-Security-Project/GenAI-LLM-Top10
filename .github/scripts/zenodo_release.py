@@ -30,6 +30,7 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import urlparse
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -190,9 +191,14 @@ def collect_files(deposit: dict, edition: str) -> list[Path]:
 
 def write_bundle(files: list[Path], destination: Path) -> Path:
     destination.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in files:
-            archive.write(path, path.relative_to(REPO_ROOT).as_posix())
+    # Stage on the destination filesystem so only a completed archive replaces
+    # any previous bundle. The temporary directory also cleans up failed builds.
+    with TemporaryDirectory(prefix=".bundle-", dir=destination.parent) as staging:
+        staged_bundle = Path(staging) / destination.name
+        with zipfile.ZipFile(staged_bundle, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path in files:
+                archive.write(path, path.relative_to(REPO_ROOT).as_posix())
+        staged_bundle.replace(destination)
     return destination
 
 
