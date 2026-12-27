@@ -4,7 +4,7 @@ References for the OWASP Top 10 for LLM Applications (2026), grouped by risk ent
 
 ## LLM01: Prompt Injection
 
-- Amazon Web Services. (2025a, July). *AWS-2025-015: Amazon Q VS Code extension supply-chain incident* [Security bulletin]. https://aws.amazon.com/security/security-bulletins/AWS-2025-015/
+- Amazon Web Services. (2025a, July). *Security Update for Amazon Q Developer Extension for Visual Studio Code (Version #1.84)* [Security bulletin]. https://aws.amazon.com/security/security-bulletins/AWS-2025-015/
 - Amazon Web Services. (2025b, July). *AWS-2025-019: Amazon Q runtime injection* [Security bulletin]. https://aws.amazon.com/security/security-bulletins/AWS-2025-019/
 - Chao, P., Debenedetti, E., Robey, A., Andriushchenko, M., Croce, F., Sehwag, V., Dobriban, E., Flammarion, N., Pappas, G. J., Tramèr, F., Hassani, H., & Wong, E. (2024). *JailbreakBench: An open robustness benchmark for jailbreaking large language models*. arXiv. https://arxiv.org/abs/2404.01318
 - Chen, R., Cui, S., Huang, X., Pan, C., Huang, V. S.-J., Zhang, Q., Ouyang, X., Zhang, Z., Wang, H., & Huang, M. (2025). JPS: Jailbreak multimodal large language models with collaborative visual perturbation and textual steering. In *Proceedings of the 33rd ACM International Conference on Multimedia (MM '25)*. Association for Computing Machinery. https://dl.acm.org/doi/10.1145/3746027.3754561
